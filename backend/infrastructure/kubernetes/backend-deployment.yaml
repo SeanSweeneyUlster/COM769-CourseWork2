@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-backend
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: video-backend
+  template:
+    metadata:
+      labels:
+        app: video-backend
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: video-backend
+          image: videoplatformacr123.azurecr.io/video-backend:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: video-backend-secret
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

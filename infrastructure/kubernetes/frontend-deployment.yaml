@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: video-frontend
+  template:
+    metadata:
+      labels:
+        app: video-frontend
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: video-frontend
+          image: videoplatformacr123.azurecr.io/video-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
