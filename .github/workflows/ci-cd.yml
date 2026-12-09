@@ -111,7 +111,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: frontend
-          file: Dockerfile
+          file: frontend/Dockerfile
           push: ${{ github.event_name == 'push' }}
           tags: |
             ${{ env.ACR_LOGIN_SERVER }}/video-frontend:${{ github.sha }}
