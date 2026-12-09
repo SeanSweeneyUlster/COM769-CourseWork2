@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend tests
-    runs-on: ubuntu-latest
+  name: Backend tests
+  runs-on: ubuntu-22.04
 
     steps:
       - name: Check out repository
